@@ -6,6 +6,7 @@ use AtMentions\Event\UserMention;
 use AtMentions\Mention;
 use AtMentions\MentionParser;
 use AtMentions\MentionStore;
+use AtMentions\Parsoid\MentionLinkProcessor;
 use MediaWiki\Context\RequestContext;
 use MediaWiki\Hook\PageMoveCompleteHook;
 use MediaWiki\Hook\ParserBeforeInternalParseHook;
@@ -112,8 +113,7 @@ class ProcessMentions implements
 				$text = $user->getRealName() ?: $user->getName();
 			}
 		}
-		$attribs['style'] = 'background-color: #e5e4ff; border: 1px solid #acaeff;' .
-			'padding: 0 2px; border-radius: 2px;';
+		$attribs['style'] = MentionLinkProcessor::STYLE;
 		$attribs['class'] = 'at-mention';
 		return true;
 	}
