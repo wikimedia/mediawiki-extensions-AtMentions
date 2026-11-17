@@ -119,6 +119,17 @@
 			"services": [ "UserFactory", "AtMentionsStore", "LinkRenderer" ]
 		}
 	},
+	"ParsoidModules": [
+		{
+			"name": "AtMentions",
+			"domProcessors": [
+				{
+					"class": "AtMentions\\Parsoid\\MentionLinkProcessor",
+					"services": [ "AtMentionsStore", "TitleFactory", "UserFactory" ]
+				}
+			]
+		}
+	],
 	"ServiceWiringFiles": [
 		"includes/ServiceWiring.php"
 	],
