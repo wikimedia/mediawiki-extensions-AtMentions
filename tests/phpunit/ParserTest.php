@@ -17,7 +17,7 @@ class ParserTest extends TestCase {
 	 * @throws \Exception
 	 */
 	public function testParse() {
-		$text = $this->getText( 'rev1' );
+		$text = self::getText( 'rev1' );
 		$parser = $this->getParser();
 
 		$mentions = $parser->parse( $text );
@@ -52,7 +52,7 @@ class ParserTest extends TestCase {
 	 * @throws \Exception
 	 */
 	public function testGetMentionedUsers() {
-		$text = $this->getText( 'rev1' );
+		$text = self::getText( 'rev1' );
 		$parser = $this->getParser();
 		$users = $parser->getMentionedUsers( $text );
 
@@ -84,11 +84,11 @@ class ParserTest extends TestCase {
 	 * @return array[]
 	 * @throws \Exception
 	 */
-	public function provideData() {
+	public static function provideData() {
 		return [
 			[
-				$this->getText( 'rev1' ),
-				$this->getText( 'rev2' ),
+				self::getText( 'rev1' ),
+				self::getText( 'rev2' ),
 				[
 					// "B" is now mentioned twice, so re-mentioned
 					'added' => [ 'B', 'D' ],
@@ -96,8 +96,8 @@ class ParserTest extends TestCase {
 				]
 			],
 			[
-				$this->getText( 'rev2' ),
-				$this->getText( 'rev2' ),
+				self::getText( 'rev2' ),
+				self::getText( 'rev2' ),
 				[
 					'added' => [],
 					'removed' => []
@@ -105,14 +105,14 @@ class ParserTest extends TestCase {
 			],
 			[
 				'',
-				$this->getText( 'rev1' ),
+				self::getText( 'rev1' ),
 				[
 					'added' => [ 'A', 'Z', 'B', 'C' ],
 					'removed' => []
 				]
 			],
 			[
-				$this->getText( 'rev1' ),
+				self::getText( 'rev1' ),
 				'',
 				[
 					'added' => [],
@@ -128,7 +128,7 @@ class ParserTest extends TestCase {
 	 * @return string
 	 * @throws \Exception
 	 */
-	private function getText( string $filename ): string {
+	private static function getText( string $filename ): string {
 		$base = __DIR__ . '/data/';
 		$filename = $base . $filename . '.txt';
 		if ( !file_exists( $filename ) ) {
