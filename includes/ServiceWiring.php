@@ -15,7 +15,8 @@ return [
 		return new MentionStore(
 			$services->getDBLoadBalancer(),
 			$services->getUserFactory(),
-			$services->getRevisionStore()
+			$services->getRevisionStore(),
+			$services->getActorNormalization()
 		);
 	},
 ];

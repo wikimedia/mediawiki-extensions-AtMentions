@@ -1,0 +1,121 @@
+{
+	"comment": "Add um_actor and um_author_actor columns to user_mentions",
+	"before": {
+		"name": "user_mentions",
+		"columns": [
+			{
+				"name": "um_user",
+				"type": "integer",
+				"options": {
+					"unsigned": true,
+					"notnull": true
+				}
+			},
+			{
+				"name": "um_author",
+				"type": "integer",
+				"options": {
+					"unsigned": true,
+					"notnull": true
+				}
+			},
+			{
+				"name": "um_page",
+				"type": "integer",
+				"options": {
+					"unsigned": true,
+					"notnull": true
+				}
+			},
+			{
+				"name": "um_rev",
+				"type": "integer",
+				"options": {
+					"unsigned": true,
+					"notnull": true
+				}
+			}
+		],
+		"indexes": [],
+		"pk": [
+			"um_user",
+			"um_rev"
+		]
+	},
+	"after": {
+		"name": "user_mentions",
+		"columns": [
+			{
+				"name": "um_user",
+				"type": "integer",
+				"options": {
+					"unsigned": true,
+					"notnull": true
+				}
+			},
+			{
+				"name": "um_actor",
+				"type": "bigint",
+				"options": {
+					"unsigned": true,
+					"notnull": true,
+					"default": 0
+				}
+			},
+			{
+				"name": "um_author",
+				"type": "integer",
+				"options": {
+					"unsigned": true,
+					"notnull": true
+				}
+			},
+			{
+				"name": "um_author_actor",
+				"type": "bigint",
+				"options": {
+					"unsigned": true,
+					"notnull": true,
+					"default": 0
+				}
+			},
+			{
+				"name": "um_page",
+				"type": "integer",
+				"options": {
+					"unsigned": true,
+					"notnull": true
+				}
+			},
+			{
+				"name": "um_rev",
+				"type": "integer",
+				"options": {
+					"unsigned": true,
+					"notnull": true
+				}
+			}
+		],
+		"indexes": [
+			{
+				"name": "um_actor",
+				"columns": [
+					"um_actor",
+					"um_rev"
+				],
+				"unique": false
+			},
+			{
+				"name": "um_author_actor",
+				"columns": [
+					"um_author_actor"
+				],
+				"unique": false
+			}
+		],
+		"pk": [
+			"um_user",
+			"um_rev"
+		]
+	}
+}
