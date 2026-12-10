@@ -5,7 +5,13 @@
 CREATE TABLE user_mentions (
   um_user INT NOT NULL,
   um_rev INT NOT NULL,
+  um_actor BIGINT DEFAULT 0 NOT NULL,
   um_author INT NOT NULL,
+  um_author_actor BIGINT DEFAULT 0 NOT NULL,
   um_page INT NOT NULL,
   PRIMARY KEY(um_user, um_rev)
 );
+
+CREATE INDEX um_actor ON user_mentions (um_actor, um_rev);
+
+CREATE INDEX um_author_actor ON user_mentions (um_author_actor);

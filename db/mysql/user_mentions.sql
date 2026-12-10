@@ -5,7 +5,11 @@
 CREATE TABLE /*_*/user_mentions (
   um_user INT UNSIGNED NOT NULL,
   um_rev INT UNSIGNED NOT NULL,
+  um_actor BIGINT UNSIGNED DEFAULT 0 NOT NULL,
   um_author INT UNSIGNED NOT NULL,
+  um_author_actor BIGINT UNSIGNED DEFAULT 0 NOT NULL,
   um_page INT UNSIGNED NOT NULL,
+  INDEX um_actor (um_actor, um_rev),
+  INDEX um_author_actor (um_author_actor),
   PRIMARY KEY(um_user, um_rev)
 ) /*$wgDBTableOptions*/;

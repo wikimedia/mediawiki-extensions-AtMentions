@@ -21,7 +21,12 @@ class FixInvalidRevisionMentions extends Maintenance {
 			return;
 		}
 		foreach ( $broken as $mentionRow ) {
-			$user = MediaWikiServices::getInstance()->getUserFactory()->newFromId( $mentionRow->um_user );
+			$actorId = (int)$mentionRow->um_actor;
+			if ( !$actorId ) {
+				$this->error( "Found mention without actor, run PopulateUserMentionsActor first" );
+				continue;
+			}
+			$user = MediaWikiServices::getInstance()->getUserFactory()->newFromActorId( $actorId );
 			$title = MediaWikiServices::getInstance()->getTitleFactory()->newFromID( $mentionRow->um_page );
 			if ( !$title ) {
 				$this->error( "Found mention for title that does not exist, ArticleID: {$mentionRow->um_page}" );
@@ -44,7 +49,7 @@ class FixInvalidRevisionMentions extends Maintenance {
 		$db = $this->getDB( DB_REPLICA );
 		return $db->select(
 			[ 'um' => 'user_mentions', 'r' => 'revision' ],
-			[ 'um_page', 'um_rev', 'um_user' ],
+			[ 'um_page', 'um_rev', 'um_actor' ],
 			[ 'rev_id IS NULL' ],
 			__METHOD__,
 			[],
@@ -61,9 +66,9 @@ class FixInvalidRevisionMentions extends Maintenance {
 		$dbw = $this->getDB( DB_PRIMARY );
 		$duplicate = $dbw->selectRow(
 			[ 'um' => 'user_mentions', 'r' => 'revision' ],
-			[ 'um_page', 'um_rev', 'um_user' ],
+			[ 'um_page', 'um_rev', 'um_actor' ],
 			[
-				'um_user' => $mentionRow->um_user,
+				'um_actor' => $mentionRow->um_actor,
 				'um_page' => $mentionRow->um_page,
 				'rev_id IS NOT NULL'
 			],
@@ -79,7 +84,7 @@ class FixInvalidRevisionMentions extends Maintenance {
 				[
 					'um_page' => $mentionRow->um_page,
 					'um_rev' => $mentionRow->um_rev,
-					'um_user' => $mentionRow->um_user,
+					'um_actor' => $mentionRow->um_actor,
 				],
 				__METHOD__
 			);
@@ -104,7 +109,7 @@ class FixInvalidRevisionMentions extends Maintenance {
 				[
 					'um_page' => $mentionRow->um_page,
 					'um_rev' => $mentionRow->um_rev,
-					'um_user' => $mentionRow->um_user,
+					'um_actor' => $mentionRow->um_actor,
 				],
 				__METHOD__
 			);

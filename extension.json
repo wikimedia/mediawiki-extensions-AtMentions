@@ -43,6 +43,9 @@
 	"AutoloadNamespaces": {
 		"AtMentions\\": "src/"
 	},
+	"AutoloadClasses": {
+		"PopulateUserMentionsActor": "maintenance/PopulateUserMentionsActor.php"
+	},
 	"TestAutoloadNamespaces": {
 		"AtMentions\\Tests\\": "tests/phpunit/"
 	},

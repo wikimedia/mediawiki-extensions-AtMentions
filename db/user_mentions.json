@@ -11,11 +11,29 @@
 				}
 			},
 			{
+				"name": "um_actor",
+				"type": "bigint",
+				"options": {
+					"unsigned": true,
+					"notnull": true,
+					"default": 0
+				}
+			},
+			{
 				"name": "um_author",
 				"type": "integer",
 				"options": {
 					"unsigned": true,
 					"notnull": true
+				}
+			},
+			{
+				"name": "um_author_actor",
+				"type": "bigint",
+				"options": {
+					"unsigned": true,
+					"notnull": true,
+					"default": 0
 				}
 			},
 			{
@@ -35,7 +53,18 @@
 				}
 			}
 		],
-		"indexes": [],
+		"indexes": [
+			{
+				"name": "um_actor",
+				"columns": [ "um_actor", "um_rev" ],
+				"unique": false
+			},
+			{
+				"name": "um_author_actor",
+				"columns": [ "um_author_actor" ],
+				"unique": false
+			}
+		],
 		"pk": [ "um_user", "um_rev" ]
 	}
 ]

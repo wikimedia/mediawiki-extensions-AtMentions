@@ -28,6 +28,10 @@ class ForceUpdateMentions extends Maintenance {
 		if ( !$author ) {
 			$this->fatalError( 'Failed to create system user' );
 		}
+		$actorNormalization = MediaWikiServices::getInstance()->getActorNormalization();
+		$userFactory = MediaWikiServices::getInstance()->getUserFactory();
+		$dbw = $this->getDB( DB_PRIMARY );
+		$authorActorId = $actorNormalization->acquireActorId( $author, $dbw );
 		$hasFixes = false;
 		foreach ( $pages as $page ) {
 			$title = MediaWikiServices::getInstance()->getTitleFactory()->newFromRow( $page );
@@ -55,11 +59,15 @@ class ForceUpdateMentions extends Maintenance {
 			}
 			foreach ( $missing as $missingUser ) {
 				$this->output( "Adding mention for user $missingUser on page {$title->getFullText()}\n" );
-				$this->getDB( DB_PRIMARY )->insert(
+				$dbw->insert(
 					'user_mentions',
 					[
 						'um_user' => $missingUser,
+						'um_actor' => $actorNormalization->acquireActorId(
+							$userFactory->newFromId( $missingUser ), $dbw
+						),
 						'um_author' => $author->getId(),
+						'um_author_actor' => $authorActorId,
 						'um_page' => $title->getArticleID(),
 						'um_rev' => $rev->getId(),
 					],
@@ -103,15 +111,17 @@ class ForceUpdateMentions extends Maintenance {
 	private function getRawMentionsForPage( Title $title ): array {
 		$db = $this->getDB( DB_REPLICA );
 		$res = $db->select(
-			'user_mentions',
-			[ 'um_user' ],
+			[ 'user_mentions', 'actor' ],
+			[ 'actor_user' ],
 			[ 'um_page' => $title->getArticleID() ],
-			__METHOD__
+			__METHOD__,
+			[],
+			[ 'actor' => [ 'INNER JOIN', 'actor_id = um_actor' ] ]
 		);
 
 		$mentions = [];
 		foreach ( $res as $mention ) {
-			$mentions[] = (int)$mention->um_user;
+			$mentions[] = (int)$mention->actor_user;
 		}
 
 		return array_values( array_unique( $mentions ) );
