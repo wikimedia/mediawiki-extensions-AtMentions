@@ -1,10 +1,24 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
 	"at-mentions-inspector-title-add": "ہک ذکر شامل کرو",
-	"at-mentions-tag-item-actor": "{{GENDER:$1|by [[ورتُو:$1|$1]]}}",
-	"at-mentions-toolbar-tool-title": "ذکر شامل کرو"
+	"at-mentions-tag-item-actor": "{{GENDER:$1|[[User:$1|$1]] ولوں}}",
+	"at-mentions-toolbar-tool-title": "ذکر شامل کرو",
+	"at-mentions-desc": "ورتن آلا ذکر رلاؤ",
+	"at-mentions-inspector-title": "ورتن آلے دا ذکر کرو",
+	"at-mentions-inspector-title-edit": "ورتن آلا ذکر سودھو",
+	"at-mentions-ci-title": "ورتن آلا ذکر",
+	"at-mentions-tag-item-time": "$1 تے",
+	"at-mentions-mentionslist-header-mine-all": "تُہاݙا ایں صفحے تے ذکر تھئے",
+	"at-mentions-mentionslist-header-mine": "پچھلے {{PLURAL:$1|ݙینھ|$1 ݙینھ}} وچ، تُہاݙا ایہناں صفحیاں تے ذکر تھئے:",
+	"at-mentions-mentionslist-header-all": "ورتن آلا {{GENDER:$2|[[User:$2|$2]] دا ایہناں صفحیاں تے ذکر تھئے}}:",
+	"at-mentions-mentionslist-header": "پچھلے {{PLURAL:$1|ݙینھ|$1 ݙینھاں}} وچ، {{GENDER:$2|[[User:$2|$2]] دا ذکر اِنہاں صفحیاں تے کیتا ڳیا ہے}}:",
+	"at-mentions-mention-notification-message": "{{GENDER:$1|ذکر کیتا}} تُہاݙا صفحہ $2 تے",
+	"at-mentions-mention-notification-key": "تُہاݙا ذکر تھئے",
+	"at-mentions-mention-in-entity-notification-key": "تُہاݙا تبصرے یا پوسٹ وچ ذکر تھئے",
+	"at-mentions-mention-in-entity-notification-message": "{{GENDER:$1|ذکر کیتا}} تُہاݙا صفحہ $2 تے تبصرے یا پوسٹ \"$3\" وچ"
 }
